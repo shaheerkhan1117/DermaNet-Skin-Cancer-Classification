@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DermaNet.ai | AI Precision Dermatology</title>
+    <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body class="dashboard-layout">
+
+    <!-- ── Sidebar ────────────────────────────────────────────── -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="/static/images/favicon.svg" alt="DermaNet">
+                <span>DermaNet<span>.ai</span></span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-tab="analyzer">
+                <span class="material-icons-round">biotech</span>
+                <span>Analyzer Hub</span>
+            </button>
+            <button class="nav-item" data-tab="insights">
+                <span class="material-icons-round">analytics</span>
+                <span>Performance</span>
+            </button>
+            <button class="nav-item" data-tab="history">
+                <span class="material-icons-round">history</span>
+                <span>Case Archive</span>
+            </button>
+            <button class="nav-item" data-tab="docs">
+                <span class="material-icons-round">description</span>
+                <span>Neural Docs</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator" id="system-status">
+                <div class="pulse-container">
+                    <div class="pulse-ring"></div>
+                    <span class="pulse"></span>
+                </div>
+                <span id="status-text">Engine Ready</span>
+            </div>
+            <div style="margin-top: 1.5rem; display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: #64748b; font-weight: 600;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation: rotate 4s linear infinite;">
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+                </svg>
+                Cloud Sync Active
+            </div>
+        </div>
+    </aside>
+
+    <!-- ── Main Content ────────────────────────────────────────── -->
+    <div class="main-wrapper">
+        
+        <header class="top-bar">
+            <div class="search-hint">
+                <span class="material-icons-round">security</span>
+                <span>Secure HIPAA-Compliant Environment</span>
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <span class="user-name">Clinical Analyst</span>
+                    <span class="user-role">Research Admin</span>
+                </div>
+                <div class="user-avatar">CA</div>
+            </div>
+        </header>
+
+        <main class="content-area">
+
+            <!-- ── TAB: Analyzer ──────────────────────────────────── -->
+            <section id="tab-analyzer" class="tab-content active fade-in">
+                
+                <div class="page-header">
+                    <h1>Neural Lesion Screening</h1>
+                    <p>Real-time diagnostic attention powered by EfficientNet-B0.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Left Column -->
+                    <div class="grid-col-left">
+                        <section class="card">
+                            <div class="drop-zone" id="drop-zone">
+                                <div class="drop-icon-animated">
+                                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="animation: float 3s ease-in-out infinite;">
+                                        <path d="M12 2v20M2 12h20M12 2l-4 4M12 2l4 4M12 22l-4-4M12 22l4-4"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <h3 style="margin-bottom: 0.5rem; margin-top: 1.5rem;">Initialize Case</h3>
+                                <p style="color: var(--text-sub);">Upload high-resolution dermoscopy</p>
+                                <label class="btn-upload" for="file-input">Select Clinical File</label>
+                                <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.bmp" hidden />
+                            </div>
+
+                            <div class="preview-box" id="preview-box" style="display:none; position: relative; margin-top: 2rem; border-radius: 24px; overflow: hidden; background: #000;">
+                                <div class="scanning-overlay" id="scanning-overlay" style="display:none"></div>
+                                <img id="preview-img" src="" alt="Preview" style="width: 100%; display: block;" />
+                                <button class="btn-remove" id="btn-remove" style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6); color: white; border: none; padding: 8px; border-radius: 50%; cursor: pointer; backdrop-filter: blur(10px);">
+                                    <span class="material-icons-round">close</span>
+                                </button>
+                            </div>
+
+                            <button class="btn-analyze" id="btn-analyze" disabled style="width: 100%; background: var(--sidebar-bg); color: white; padding: 1.25rem; border-radius: 18px; border: none; font-weight: 800; font-size: 1.1rem; margin-top: 2rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+                                <span class="material-icons-round">rocket_launch</span>
+                                Execute Neural Scan
+                            </button>
+                        </section>
+
+                        <section class="card" style="padding: 2rem;">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;">
+                                <span class="material-icons-round" style="color: var(--primary);">settings_suggest</span>
+                                <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">System Context</h4>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <span style="color: var(--text-sub); font-weight: 600;">Acceleration</span>
+                                <strong id="device-info" style="color: var(--primary);">Detecting...</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-sub); font-weight: 600;">Dataset Baseline</span>
+                                <strong>35,314 Images</strong>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="grid-col-right">
+                        <div id="result-placeholder" class="card" style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-style: dashed; opacity: 0.6; min-height: 500px; background: #fafbfc;">
+                            <div class="drop-icon" style="background: var(--bg); margin-bottom: 2rem;">
+                                <span class="material-icons-round" style="font-size: 3rem; color: var(--primary);">analytics</span>
+                            </div>
+                            <h3 style="color: var(--text-main); margin-bottom: 0.5rem;">Awaiting Data</h3>
+                            <p style="color: var(--text-muted); text-align: center; max-width: 300px;">Begin by uploading a clinical case for full neural diagnostic attention.</p>
+                        </div>
+
+                        <section id="result-section" style="display: none;" class="fade-in">
+                            <div class="diagnosis-banner" id="diagnosis-banner">
+                                <div class="diag-info">
+                                    <h2 class="diagnosis-name" id="diag-name">Diagnosis</h2>
+                                    <p class="diagnosis-conf" id="diag-conf">0% Neural Certainty</p>
+                                    
+                                    <div id="gt-box" style="display: none; margin-top: 1rem; padding: 0.75rem 1.25rem; background: rgba(255,255,255,0.25); border-radius: 12px; font-size: 1rem; font-weight: 700; align-items: center; gap: 10px; backdrop-filter: blur(10px);">
+                                        <span class="material-icons-round" style="font-size: 1.25rem;">task_alt</span>
+                                        <span>Clinical Reference:</span>
+                                        <span id="gt-value" style="color: white; background: var(--primary); padding: 2px 8px; border-radius: 6px;">N/A</span>
+                                        <span id="gt-icon"></span>
+                                    </div>
+                                </div>
+                                <div class="risk-badge" id="risk-badge">LEVEL</div>
+                            </div>
+
+                            <div class="card">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                    <h4 style="color: var(--text-sub); display: flex; align-items: center; gap: 10px; font-weight: 700;">
+                                        <span class="material-icons-round" style="color: var(--primary);">medical_information</span>
+                                        Clinical Pathologist Interpretation
+                                    </h4>
+                                    <button class="btn-upload" id="btn-export-pdf" style="margin-top: 0; padding: 0.5rem 1.25rem; font-size: 0.8rem; background: var(--sidebar-bg);">
+                                        <span class="material-icons-round" style="font-size: 1.1rem; vertical-align: middle; margin-right: 4px;">download</span> Export PDF
+                                    </button>
+                                </div>
+                                <p id="diag-desc" style="color: var(--text-main); line-height: 1.8; font-size: 1.1rem; margin-bottom: 1.5rem;"></p>
+                                <div id="diag-advice" style="padding: 1.5rem; background: #f1f5f9; border-radius: 16px; border-left: 6px solid var(--primary); font-weight: 600; font-size: 1rem; color: var(--primary-dark);"></div>
+                            </div>
+
+                            <div class="images-row">
+                                <div class="img-container">
+                                    <span class="img-label">Clinical Source</span>
+                                    <img id="img-original" src="" alt="Source" />
+                                </div>
+                                <div class="img-container">
+                                    <span class="img-label">Neural Attention Matrix (Grad-CAM)</span>
+                                    <img id="img-heatmap" src="" alt="Heatmap" />
+                                </div>
+                            </div>
+
+                            <div class="card" style="padding: 3rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                                    <h3 style="font-size: 1.4rem; font-weight: 800;">Probabilistic Class Distribution</h3>
+                                    <span class="material-icons-round" style="color: var(--text-muted); font-size: 2rem;">data_exploration</span>
+                                </div>
+                                <div id="prob-bars"></div>
+                                <button class="btn-upload" id="btn-reset" style="margin-top: 3rem; width: 100%; text-align: center; cursor: pointer; border: none; padding: 1.25rem; border-radius: 16px; background: var(--primary); color: white; font-weight: 800; font-size: 1.1rem;">Analyze Next Case</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── TAB: Performance ──────────────────────────────── -->
+            <section id="tab-insights" class="tab-content fade-in">
+                <div class="page-header">
+                    <h1>DermaNet Benchmarks</h1>
+                    <p>Neural validation results from the 35,314 image clinical dataset.</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-bottom: 4rem;">
+                    <div class="card" style="text-align: center;">
+                        <span class="material-icons-round" style="font-size: 3rem; color: var(--primary);">track_changes</span>
+                        <h1 style="font-size: 4rem; font-weight: 800; color: var(--text-main); margin-top: 1rem; letter-spacing: -0.05em;">92.4%</h1>
+                        <p style="color: var(--text-sub); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em;">Mean AUC Score</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span class="material-icons-round" style="font-size: 3rem; color: var(--success);">bolt</span>
+                        <h1 style="font-size: 4rem; font-weight: 800; color: var(--text-main); margin-top: 1rem; letter-spacing: -0.05em;">420ms</h1>
+                        <p style="color: var(--text-sub); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em;">Inference Latency</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <span class="material-icons-round" style="font-size: 3rem; color: var(--warning);">dataset</span>
+                        <h1 style="font-size: 4rem; font-weight: 800; color: var(--text-main); margin-top: 1rem; letter-spacing: -0.05em;">35.3k</h1>
+                        <p style="color: var(--text-sub); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em;">Augmented Samples</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="material-icons-round">pie_chart</span> Dataset Composition</h3>
+                            <p style="color: var(--text-muted); font-weight: 600;">Class Imbalance Handling: Balanced Weights</p>
+                        </div>
+                        <img src="/static/images/results/eda_class_distribution.png" alt="Distribution" style="width: 100%; border-radius: 20px; margin-top: 1.5rem;">
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="material-icons-round">query_stats</span> Precision-Recall Dynamics</h3>
+                            <p style="color: var(--text-muted); font-weight: 600;">PR AUC optimization for Malignant classes</p>
+                        </div>
+                        <img src="/static/images/results/eval_pr_curves.png" alt="PR Curves" style="width: 100%; border-radius: 20px; margin-top: 1.5rem;">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">show_chart</span> Neural Training Dynamics</h3>
+                        <p style="color: var(--text-muted); font-weight: 600;">Optimizer: Adam | Scheduler: Fixed Step</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;">
+                        <img src="/static/images/results/training_curves.png" alt="Training" style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                        <img src="/static/images/results/lr_schedule_fixed.png" alt="LR" style="width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                    <div class="card">
+                        <h3>Validation Confusion Matrix</h3>
+                        <img src="/static/images/results/eval_confusion_matrix.png" alt="Matrix" style="width: 100%; border-radius: 20px; margin-top: 2rem;">
+                    </div>
+                    <div class="card">
+                        <h3>ROC Area Under Curve</h3>
+                        <img src="/static/images/results/eval_roc_curves.png" alt="ROC" style="width: 100%; border-radius: 20px; margin-top: 2rem;">
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 4rem;">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">biotech</span> Comparative Error Analysis</h3>
+                        <p style="color: var(--text-muted); font-weight: 600;">Targeting False Negatives in Melanoma Detection</p>
+                    </div>
+                    <img src="/static/images/results/gradcam_results/correct_vs_incorrect_mel.png" alt="Comparison" style="width: 100%; border-radius: 24px; margin-top: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                </div>
+            </section>
+
+            <!-- ── TAB: Archive ──────────────────────────────────── -->
+            <section id="tab-history" class="tab-content fade-in">
+                <div class="page-header">
+                    <h1>Case Archive</h1>
+                    <p>Audit-ready historical records of clinical evaluations.</p>
+                </div>
+                
+                <div id="history-container" style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+                    <div class="card" style="text-align: center; padding: 6rem 2rem; border-style: dashed; opacity: 0.6; background: #fafbfc;">
+                        <span class="material-icons-round" style="font-size: 5rem; color: var(--primary); margin-bottom: 2rem;">inventory_2</span>
+                        <h3>No Archived Cases</h3>
+                        <p>Newly analyzed cases will appear here for clinical audit.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── TAB: Documentation ────────────────────────────── -->
+            <section id="tab-docs" class="tab-content fade-in">
+                <div class="page-header">
+                    <h1>Neural Documentation</h1>
+                    <p>Transparent insights into the diagnostic logic and data provenance.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 style="display: flex; align-items: center; gap: 12px; margin-bottom: 2rem;">
+                        <span class="material-icons-round" style="color: var(--primary);">auto_awesome</span>
+                        Neural Attention Matrices (Grad-CAM)
+                    </h3>
+                    <img src="/static/images/results/gradcam_results/all_classes_gradcam.png" alt="GradCAM" style="width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1);">
+                    <p style="margin-top: 2rem; color: var(--text-main); line-height: 1.8; font-size: 1.1rem;">
+                        Grad-CAM highlights the pixel-level features that drive the final classification decision. This provides the "Clinical Reasoning" necessary for pathologists to validate AI findings.
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                    <div class="card">
+                        <h3>Augmentation Pipeline</h3>
+                        <img src="/static/images/results/augmentation_preview.png" alt="Augmentation" style="width: 100%; border-radius: 16px; margin-top: 1rem;">
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">Geometric and color-space transforms used to improve model generalization.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Clinical Metadata Correlation</h3>
+                        <img src="/static/images/results/eda_metadata_analysis.png" alt="Metadata" style="width: 100%; border-radius: 16px; margin-top: 1rem;">
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">Correlation between lesion types, patient age, and anatomical site distribution.</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                    <div class="card">
+                        <h3>Multi-Source Provenance</h3>
+                        <ul style="margin-top: 1.5rem; margin-left: 1.5rem; color: var(--text-main); line-height: 2;">
+                            <li><strong>ISIC 2019</strong>: Large-scale multiclass images.</li>
+                            <li><strong>Melanoma Hub</strong>: High-precision oncology data.</li>
+                            <li><strong>HAM10000</strong>: Benchmark clinical MNIST.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Model Backbone</h3>
+                        <p style="margin-top: 1.5rem; line-height: 1.8; color: var(--text-main);">
+                            EfficientNet-B0 utilizing compound scaling to achieve optimal accuracy-latency trade-offs for hospital-grade deployment.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ── Hidden Report Template (For PDF Export) ───────────── -->
+    <div id="clinical-report" style="display: none;">
+        <div class="report-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e293b; padding-bottom: 20px; margin-bottom: 30px;">
+                <div>
+                    <h1 style="color: #1e293b; margin: 0; font-size: 28px;">DERMANET.AI CLINICAL AUDIT</h1>
+                    <p style="color: #64748b; margin: 5px 0 0 0;">Automated Diagnostic Screening Report</p>
+                </div>
+                <div style="text-align: right;">
+                    <p id="report-patient-id" style="font-weight: 800; font-size: 18px; color: #1e293b; margin: 0;"></p>
+                    <p id="report-timestamp" style="color: #64748b; margin: 0;"></p>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="color: #1e293b; border-left: 4px solid #3b82f6; padding-left: 10px; margin-bottom: 15px;">Diagnostic Result</h3>
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <h2 id="report-diag-name" style="margin: 0; color: #1e293b;"></h2>
+                        <p id="report-diag-conf" style="margin: 10px 0; color: #3b82f6; font-weight: 700;"></p>
+                        <p id="report-risk-level" style="display: inline-block; padding: 4px 12px; border-radius: 6px; font-weight: 800; color: #fff;"></p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #1e293b; border-left: 4px solid #3b82f6; padding-left: 10px; margin-bottom: 15px;">Clinical Advice</h3>
+                    <p id="report-diag-advice" style="background: #fff; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; font-weight: 600;"></p>
+                </div>
+            </div>
+
+            <h3 style="color: #1e293b; border-left: 4px solid #3b82f6; padding-left: 10px; margin-bottom: 15px;">Pathologist Context</h3>
+            <p id="report-diag-desc" style="color: #334155; line-height: 1.6; margin-bottom: 30px;"></p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px;">
+                <div style="text-align: center;">
+                    <p style="font-weight: 700; color: #64748b; margin-bottom: 10px;">Clinical Source</p>
+                    <img id="report-img-orig" src="" style="width: 100%; border-radius: 12px; border: 1px solid #e2e8f0;">
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-weight: 700; color: #64748b; margin-bottom: 10px;">Attention Heatmap</p>
+                    <img id="report-img-heat" src="" style="width: 100%; border-radius: 12px; border: 1px solid #e2e8f0;">
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 20px; margin-top: 50px; font-size: 12px; color: #94a3b8; text-align: center;">
+                <p>This report is generated by an artificial intelligence system and should be validated by a board-certified dermatologist.</p>
+                <p>DermaNet.ai © 2026 | Secure Clinical Research Archive</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

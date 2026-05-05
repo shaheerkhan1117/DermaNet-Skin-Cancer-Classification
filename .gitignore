@@ -1,0 +1,32 @@
+# Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Databases
+*.db
+*.sqlite3
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large Models (Optional but recommended to ignore if using external hosting)
+# skin_cancer_model_final.keras
+
+# Uploads
+uploads/
+*.pptx
