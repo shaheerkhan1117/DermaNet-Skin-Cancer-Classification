@@ -24,8 +24,9 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
-# Large Models (Optional but recommended to ignore if using external hosting)
-# skin_cancer_model_final.keras
+# Large Models
+*.keras
+*.h5
 
 # Uploads
 uploads/
