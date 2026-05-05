@@ -45,8 +45,8 @@ The model is trained on a multi-source augmented dataset of **35,314 images**:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/dermanet-ai.git
-cd dermanet-ai
+git clone https://github.com/usamasikandar67/DermaNet.ai.git
+cd DermaNet.ai
 ```
 
 ### 2. Fast Initialization
